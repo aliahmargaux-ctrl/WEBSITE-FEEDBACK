@@ -1,0 +1,216 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Feedback</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      background: #f6f8fa;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* --- Header --- */
+    header {
+      background: #99b5cc;
+      color: white;
+      padding: 15px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .logo { height: 50px; }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+      gap: 25px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover { text-decoration: underline; }
+
+    /* --- Main Layout --- */
+    main {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 30px;
+      padding: 30px 40px;
+      flex: 1;
+    }
+
+    /* --- Feedback Form --- */
+    .feedback-container {
+      background: white;
+      width: 60%;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .feedback-container h1 {
+      font-size: 2em;
+      color: #2d4d6c;
+      margin-top: 5px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .feedback-container p {
+      color: #555;
+      margin-bottom: 20px;
+      font-size: 1.1em;
+      text-align: center;
+    }
+
+    iframe {
+      width: 100%;
+      height: 600px;
+      border: none;
+      border-radius: 10px;
+    }
+
+    /* --- Feedback Display --- */
+    .feedback-display {
+      background: white;
+      width: 30%;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      max-height: 600px;
+      overflow-y: auto;
+    }
+
+    .feedback-display h2 {
+      color: #2d4d6c;
+      font-size: 1.3em;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .feedback-message {
+      background: #f1f5f9;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      text-align: left;
+      font-size: 0.95em;
+    }
+
+    .feedback-message strong { color: #2d4d6c; }
+
+    /* --- Footer --- */
+    footer {
+      background: #99b5cc;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      font-size: 0.9em;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <img src="logo.png" alt="Club Logo" class="logo"> 
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="profile.html">Profile</a></li>
+        <li><a href="announcements.html">Announcements</a></li>
+        <li><a href="reports.html">Technical Reports</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Feedback Form -->
+    <div class="feedback-container">
+      <h1>Send Us Your Feedback</h1>
+      <p>We’d love to hear your thoughts! Please fill out the form below:</p>
+      <iframe 
+        src="https://docs.google.com/forms/d/e/1FAIpQLSdQI7vIvSofshYf57gfv33sIgBxCMbX320CFeD_uATqcJ-9lQ/viewform?usp=sharing&ouid=100344642631943899345" 
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <!-- Feedback Display -->
+    <div class="feedback-display" id="feedbackDisplay">
+      <h2>Recent Feedback</h2>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 English Debate Club | All Rights Reserved</p>
+  </footer>
+
+  <!-- Live Feedback Script -->
+    <!-- Live Feedback Script -->
+  <script>
+    const feedbackDisplay = document.getElementById('feedbackDisplay');
+
+    // ✅ Use your Google Apps Script Web App URL — not the spreadsheet link!
+    const sheetURL = "https://script.googleusercontent.com/macros/echo?user_content_key=AehSKLgtqXthRBPma8EN2xy2mqgsKWo8UYE1S328ALfqkJ1o8uGx7UoCATmejmuW9CHub-gleYm-R5ojICWrZJ13nZ90cd8s3hWZG9z0e-Hw51sBXry8SabkhQh3WDVD-UxaNyEs2fazX_arCOfDWojaOO6Z3PPythvRMYmUFoPiWRO4SaKJmQn8WVjNkvm2VCRVuxG8nm70cR2VvdeQbQV-bmDSAOia6gNExC3Se9uDaWnYMqp5RvQYS17V06CHBsRR7aI3I3glVRBOEoI9VULPuON2aLeFpQ&lib=MWM2oaAn2IutGIQJJAjIB24iZeVQPmepy";
+
+    async function loadFeedback() {
+      try {
+        const res = await fetch(sheetURL);
+        if (!res.ok) throw new Error("Failed to fetch data from Google Apps Script.");
+        const data = await res.json();
+
+        feedbackDisplay.innerHTML = '<h2>Recent Feedback</h2>';
+
+        if (data && data.length > 0) {
+          // Show latest feedback first
+          data.reverse().forEach(item => {
+            if (item.feedback && item.feedback.trim() !== "") {
+              const div = document.createElement('div');
+              div.classList.add('feedback-message');
+              div.innerHTML = `
+                <strong>${item.name || 'Anonymous'}:</strong><br>
+                ${item.feedback}<br>
+                <small>${item.timestamp}</small>
+              `;
+              feedbackDisplay.appendChild(div);
+            }
+          });
+        } else {
+          feedbackDisplay.innerHTML += '<p>No feedback yet. Be the first to share!</p>';
+        }
+      } catch (err) {
+        console.error("Error loading feedback:", err);
+        feedbackDisplay.innerHTML = `
+          <h2>Recent Feedback</h2>
+          <p style="text-align:center; color:#777;">Unable to load feedback right now.</p>
+        `;
+      }
+    }
+
+    // Initial load and auto-refresh every 10 seconds
+    loadFeedback();
+    setInterval(loadFeedback, 10000);
+  </script>
+
+</body>
+</html>
